@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Test breve: Patrones de comportamiento en la pareja</title>
+
+    <!-- CSS EXTERNO -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="container" role="main" aria-labelledby="title">
+      <h1 id="title">
+        Evaluación breve: patrones de comportamiento en la relación
+      </h1>
+      <p class="lead">
+        5 preguntas — opciones A→D van de comportamientos saludables a
+        potencialmente problemáticos. Este test es orientativo, no es
+        diagnóstico.
+      </p>
+
+      <form id="testForm" aria-describedby="instructions">
+        <input type="hidden" id="maxScore" value="15" />
+
+        <!-- Pregunta 1 -->
+        <fieldset>
+          <legend>1. Regulación emocional</legend>
+          <div class="question-text">
+            Cuando te sientes molesto o herido por algo que hizo tu pareja,
+            ¿cómo sueles reaccionar?
+          </div>
+          <div class="options">
+            <label class="option"
+              ><input type="radio" name="q1" value="0" required /> A) Hablo con
+              calma y busco solución.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q1" value="1" /> B) Me alejo un rato y
+              luego vuelvo a hablar.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q1" value="2" /> C) Me enfado y a veces
+              digo cosas hirientes.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q1" value="3" /> D) Pierdo el control
+              emocional y me cuesta calmarme.</label
+            >
+          </div>
+        </fieldset>
+
+        <!-- Pregunta 2 -->
+        <fieldset>
+          <legend>2. Celos / conductas controladoras</legend>
+          <div class="question-text">
+            Si tu pareja recibe atención de otra persona, ¿qué haces?
+          </div>
+          <div class="options">
+            <label class="option"
+              ><input type="radio" name="q2" value="0" required /> A) Confío y
+              converso si algo me incomoda.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q2" value="1" /> B) Me siento incómodo
+              y lo comento respetando límites.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q2" value="2" /> C) Reviso sus
+              conversaciones o pregunto con insistencia.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q2" value="3" /> D) Reviso mensajes,
+              exijo acceso o acuso sin pruebas.</label
+            >
+          </div>
+        </fieldset>
+
+        <!-- Pregunta 3 -->
+        <fieldset>
+          <legend>3. Manipulación emocional</legend>
+          <div class="question-text">
+            Para conseguir que tu pareja haga algo o cambie, normalmente:
+          </div>
+          <div class="options">
+            <label class="option"
+              ><input type="radio" name="q3" value="0" required /> A) Expreso
+              claramente lo que necesito y escucho.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q3" value="1" /> B) Intento persuadir
+              con razones y muestras de afecto.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q3" value="2" /> C) Uso el silencio o
+              la culpa de forma ocasional.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q3" value="3" /> D) Uso amenazas de
+              abandono o chantaje emocional.</label
+            >
+          </div>
+        </fieldset>
+
+        <!-- Pregunta 4 -->
+        <fieldset>
+          <legend>4. Impulsividad peligrosa</legend>
+          <div class="question-text">
+            Si algo no sale como quieres en la relación, ¿cómo actúas en el
+            momento?
+          </div>
+          <div class="options">
+            <label class="option"
+              ><input type="radio" name="q4" value="0" required /> A) Pienso y
+              respondo de manera medida.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q4" value="1" /> B) Digo algo impulsivo
+              pero luego me disculpo.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q4" value="2" /> C) Tomo decisiones
+              precipitadas (gastos, ruptura temporal) sin pensar.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q4" value="3" /> D) Actúo de forma
+              peligrosa o agresiva impulsivamente.</label
+            >
+          </div>
+        </fieldset>
+
+        <!-- Pregunta 5 -->
+        <fieldset>
+          <legend>5. Reacciones desproporcionadas</legend>
+          <div class="question-text">
+            Cuando ocurre un problema pequeño, tu reacción suele ser:
+          </div>
+          <div class="options">
+            <label class="option"
+              ><input type="radio" name="q5" value="0" required /> A) Lo hablo y
+              se resuelve rápido.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q5" value="1" /> B) Me quedo molesto
+              por más tiempo pero lo intento solucionar.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q5" value="2" /> C) Exagero la
+              situación y la hago más grande.</label
+            >
+            <label class="option"
+              ><input type="radio" name="q5" value="3" /> D) Reacción explosiva
+              (gritos, amenazas, pánico intenso).</label
+            >
+          </div>
+        </fieldset>
+
+        <div class="controls">
+          <button type="submit" id="submitBtn">Calcular resultado</button>
+          <button type="button" id="resetBtn">Reiniciar</button>
+        </div>
+      </form>
+
+      <div id="result" class="result" aria-live="polite" style="display: none">
+        <div class="score" id="scoreText"></div>
+        <div class="category" id="categoryText"></div>
+        <div id="breakdown" class="hint"></div>
+        <div id="advice" class="hint"></div>
+        <footer>
+          <small
+            >Nota: Este test es orientativo. No sustituye evaluación
+            profesional. Si existe riesgo para la seguridad física o emocional,
+            contacta a servicios de emergencia o líneas de ayuda locales.</small
+          >
+        </footer>
+      </div>
+    </div>
+
+    <!-- JS EXTERNO -->
+    <script src="script.js"></script>
+  </body>
+</html>
